@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>CHANGELOG 條目格式檢查器</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#input">跳到輸入框</a>
+<header>
+  <div class="wrap bar-top">
+    <div>
+      <h1>CHANGELOG 條目格式檢查器</h1>
+      <p class="sub">提交 PR 前先自我檢查，所有處理都在你的瀏覽器內完成，不會上傳任何資料。</p>
+    </div>
+    <button id="theme" type="button" class="btn" aria-pressed="false">🌙 深色</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section aria-labelledby="h-how" class="card">
+    <h2 id="h-how">使用說明</h2>
+    <ol>
+      <li>在下方文字框貼上要加入 CHANGELOG 的條目（可多行，一行一條）。</li>
+      <li>工具會即時逐行檢查，並列出原因與建議改法。</li>
+      <li>通過的條目可按「複製通過的條目」取得整理後的版本。</li>
+    </ol>
+    <h3>檢查規則</h3>
+    <ul id="ruleList"></ul>
+    <p class="note">範例：<code>- [Fixed] Fix crash when the config file is empty (#102)</code></p>
+  </section>
+
+  <section aria-labelledby="h-in" class="card">
+    <h2 id="h-in">貼上條目</h2>
+    <label for="input" class="sr">CHANGELOG 條目，一行一條</label>
+    <textarea id="input" rows="8" spellcheck="false" placeholder="- [Added] Add dark mode toggle to the settings page (#101)"></textarea>
+    <div class="actions">
+      <button id="sampleGood" type="button" class="btn">載入好的範例</button>
+      <button id="sampleBad" type="button" class="btn">載入壞的範例</button>
+      <button id="clear" type="button" class="btn">清空</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-stat" class="card">
+    <h2 id="h-stat">統計</h2>
+    <div class="stats" aria-live="polite">
+      <div><span id="stTotal">0</span><small>總行數</small></div>
+      <div><span id="stPass">0</span><small>通過</small></div>
+      <div><span id="stFail">0</span><small>未通過</small></div>
+      <div><span id="stRate">—</span><small>通過率</small></div>
+    </div>
+    <div id="meter" class="meter" role="progressbar" aria-label="通過率" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="bar"></div></div>
+  </section>
+
+  <section aria-labelledby="h-res" class="card">
+    <div class="row">
+      <h2 id="h-res">檢查結果</h2>
+      <button id="copyOk" type="button" class="btn primary" disabled>複製通過的條目</button>
+    </div>
+    <p id="empty" class="note">尚無內容。貼上條目，或按「載入壞的範例」試試看。</p>
+    <ul id="results" class="results" aria-live="polite"></ul>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>資料只存在你的瀏覽器（localStorage：輸入內容與主題偏好）。<button id="wipe" type="button" class="link">清除所有已儲存資料</button></p>
+  <p>規則可在 <code>rules.js</code> 調整。MIT License。</p>
+</footer>
+
+<script src="rules.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
